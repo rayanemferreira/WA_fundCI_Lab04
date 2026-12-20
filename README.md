@@ -23,7 +23,7 @@ docker run -it -p 8080:8080 web_app
 O workflow `.github/workflows/wa-google-cloudrun-docker.yml` contém três jobs:
 
 1. **lint**: executa `npm run lint`. Quando o lint falha, o passo condicional `check-lint` é executado com `if: failure() && steps.lint-step.outcome == 'failure'`; quando o lint passa, esse passo é ignorado.
-2. **build_docker** (`needs: lint`): faz login no registro, cria a imagem Docker e publica `webacademy:latest`.
+2. **build_docker** (`needs: lint`): faz login no registro, cria a imagem Docker e publica `ghcr.io/rayanemferreira/webacademy-lab04:latest`.
 3. **deploy** (`needs: build_docker`): simula o deploy com `echo "Deploy com sucesso!"`.
 
 ### Observações sobre o registro e o deploy
